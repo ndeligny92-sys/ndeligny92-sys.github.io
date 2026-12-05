@@ -268,6 +268,15 @@
 
     // Étape 1 : prénom + e-mail
     var f1 = etapes.identite.querySelector("form");
+    // Provenance (05/12/2026) : page_origine et page_titre sont écrits dans le HTML ; page_precedente = page interne d'où vient le visiteur
+    // (chemin seulement, jamais de paramètres). Les trois champs cachés partent vers Bitrix avec le contact.
+    var precedente = f1.querySelector("[data-rdv-precedente]");
+    try {
+      var ref = document.referrer ? new URL(document.referrer) : null;
+      if (precedente && ref && ref.origin === location.origin && ref.pathname !== location.pathname) precedente.value = ref.pathname;
+    } catch (err) { /* référent illisible : champ laissé vide */ }
+    etat.provenance = {};
+    f1.querySelectorAll('input[type="hidden"]').forEach(function (c) { etat.provenance[c.name] = c.value; });
     f1.addEventListener("submit", function (ev) {
       ev.preventDefault();
       if (!f1.checkValidity()) { f1.reportValidity(); return; }
