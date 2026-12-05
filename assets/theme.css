@@ -63,6 +63,10 @@
   --ifi-e-4: 2.5rem;
   --ifi-e-5: 4rem;
   --ifi-section: clamp(4.5rem, 3rem + 7vw, 9rem);
+  /* Rythme vertical unique des pages intérieures (audit des 7 métiers, 05/12/2026, P1 n° 10) : 64 px mobile, 96 px PC */
+  --ifi-rythme-section: clamp(4rem, 2.6rem + 3.6vw, 6rem);
+  --ifi-rythme-serre: clamp(2.5rem, 2rem + 1.5vw, 3.5rem);   /* bandes courtes (filet, chiffres) */
+  --ifi-rythme-suite: clamp(1rem, 0.5rem + 1.5vw, 2rem);      /* section qui suit une section de même fond */
   --ifi-largeur: 76rem;        /* grille de 12 colonnes */
   --ifi-mesure: 40rem;         /* ≈ 65-75 caractères par ligne */
   --ifi-gouttiere: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
@@ -2638,3 +2642,52 @@
 .ifi-nl-hero__coche { background: rgba(249, 249, 241, 0.16); color: var(--ifi-creme); }
 .ifi-fin-tuile__num { display: inline-grid; place-items: center; min-width: 2.6rem; height: 2.6rem; padding: 0 0.5rem; border-radius: 999px;
   background: rgba(27, 27, 27, 0.78); color: var(--ifi-creme); font-size: 1.05rem; font-weight: 800; backdrop-filter: blur(4px); }
+
+/* ---------- Audit des 7 métiers du digital (05/12/2026) : corrections P0 et P1 ---------- */
+/* P0 n° 3 : numéros des cartes photo (IFI Solutions, secteurs) dans une pastille sombre, comme sur Financer */
+.ifi-secteur-carte__num { display: inline-grid; place-items: center; min-width: 2.6rem; height: 2.6rem; padding: 0 0.5rem; border-radius: 999px;
+  background: rgba(27, 27, 27, 0.78); color: var(--ifi-creme); font-size: 1.05rem; font-weight: 800; backdrop-filter: blur(4px); }
+/* P1 n° 7 : haut des pages formation sur mobile : 4 repères maximum, alignés à gauche sur 2 colonnes (le détail reste dans « En bref ») */
+@media (max-width: 47.99rem) {
+  .ifi-bandeau-volet__points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: start; gap: 0.5rem 0.75rem; text-align: left; }
+  .ifi-site .ifi-bandeau-volet__points li { padding: 0; align-items: flex-start; }
+  .ifi-bandeau-volet__points li:nth-child(n+5) { display: none; }
+  .ifi-bandeau-volet__points svg { margin-top: 0.15rem; }
+}
+/* P1 n° 8 : Financer : pied « ce qui reste à charge » toujours en bas de la carte ; la dernière carte seule prend toute la ligne */
+.ifi-situation dl { display: flex; flex-direction: column; }
+.ifi-situation dl > .ifi-situation__reste, .ifi-situation dl > div:last-child { margin-top: auto; }
+@media (min-width: 40rem) and (max-width: 63.99rem) { .ifi-situations > li:last-child:nth-child(2n+1) { grid-column: 1 / -1; } }
+@media (min-width: 64rem) { .ifi-situations > li:last-child:nth-child(3n+1) { grid-column: 1 / -1; } }
+/* P1 n° 9 : colonne des fiches allégée (En bref, tarif, bouton) et visible au défilement ; prérequis et admission dans le corps */
+@media (min-width: 64rem) {
+  .ifi-fiche__colonne { position: sticky; top: 5.5rem; max-height: calc(100vh - 7rem); overflow-y: auto; scrollbar-width: thin; }
+}
+.ifi-fiche__infos { display: grid; gap: var(--ifi-e-3); margin-top: var(--ifi-e-3); }
+@media (min-width: 48rem) { .ifi-fiche__infos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ifi-fiche__info { padding: 1.25rem 1.35rem; border-radius: 16px; background: var(--ifi-creme); }
+.ifi-fiche__info h3 { font-size: 1.125rem; margin: 0 0 0.5rem; }
+.ifi-fiche__info > :last-child { margin-bottom: 0; }
+/* P1 n° 10 : une seule famille de cartes dans les fiches (fond crème, sans filet de couleur) ; dernière carte impaire sur toute la ligne */
+.ifi-gabarit-formation .ifi-fiche__bloc .ifi-carte { background: var(--ifi-creme); border-color: transparent; }
+.ifi-gabarit-formation .ifi-fiche__bloc .ifi-carte::before { content: none; }
+@media (min-width: 48rem) {
+  .ifi-gabarit-formation .ifi-fiche__bloc > ul > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* P1 n° 11 : cartes parcours 39 h / 105 h / 490 h : chiffres en blanc cassé, badge en contour (le lime reste sur la jauge) */
+.ifi-school__heures { color: var(--ifi-creme); }
+.ifi-school__badge { background: transparent; color: var(--ifi-creme); border: 1px solid rgba(249, 249, 241, 0.45); }
+/* P1 n° 12 : carte « Ce que l'IA prépare » : moins de recouvrement de la photo des pages secteurs et métiers */
+@media (min-width: 64rem) {
+  .ifi-secteur-hero__carte { left: -3rem; bottom: -3.5rem; width: min(19rem, 62%); }
+}
+
+/* ---------- Rythme vertical unique (audit des 7 métiers, 05/12/2026, P1 n° 10) ----------
+   Pages intérieures : toutes les sections au même espacement (--ifi-rythme-*, tokens.css), quelle que soit la page.
+   Exclus : le haut de page (bandeau ou hero), l'appel final en mosaïque et l'accueil (réglé finement par les panels).
+   :not(#ifi-aucun) donne le poids d'un identifiant pour passer devant les réglages page par page plus anciens. */
+.ifi-page:not([data-type="accueil"]) section.ifi-section:not(.ifi-hero):not(.ifi-bandeau):not(.ifi-appel--mosaique):not(#ifi-aucun) { padding-block: var(--ifi-rythme-section); }
+.ifi-page:not([data-type="accueil"]) section.ifi-section--serre:not(.ifi-hero):not(.ifi-bandeau):not(.ifi-appel--mosaique):not(#ifi-aucun) { padding-block: var(--ifi-rythme-serre); }
+.ifi-page:not([data-type="accueil"]) .ifi-section--blanc + section.ifi-section--blanc:not(.ifi-hero):not(.ifi-bandeau):not(#ifi-aucun),
+.ifi-page:not([data-type="accueil"]) .ifi-section--creme + section.ifi-section--creme:not(.ifi-hero):not(.ifi-bandeau):not(#ifi-aucun) { padding-top: var(--ifi-rythme-suite); }
+.ifi-theme-neven section:is(#rythme, #outils, #apres):not(#ifi-aucun) { padding-bottom: calc(var(--ifi-rythme-section) + 40px); }

@@ -213,7 +213,7 @@
         '<form class="ifi-formulaire ifi-rdv__form" data-rdv-form="infos" novalidate>' +
         '<div class="ifi-champ"><label for="rdv-nom">Nom</label><input id="rdv-nom" name="nom" autocomplete="family-name" required value="' + echap(etat.nom) + '" placeholder="Votre nom"></div>' +
         (p.entreprise ? '<div class="ifi-champ"><label for="rdv-entreprise">Entreprise</label><input id="rdv-entreprise" name="entreprise" autocomplete="organization" required value="' + echap(etat.entreprise) + '" placeholder="Nom de votre entreprise"></div>' : "") +
-        '<div class="ifi-champ"><label for="rdv-tel">Téléphone</label><div class="ifi-rdv__tel"><span aria-hidden="true">+33</span><input id="rdv-tel" name="tel" type="tel" autocomplete="tel-national" required value="' + echap(etat.tel) + '" placeholder="6 12 34 56 78"></div></div>' +
+        '<div class="ifi-champ"><label for="rdv-tel">Téléphone</label><div class="ifi-rdv__tel"><input id="rdv-tel" name="tel" type="tel" autocomplete="tel" required aria-describedby="rdv-tel-aide" value="' + echap(etat.tel) + '" placeholder="06 12 34 56 78"></div><p class="ifi-aide" id="rdv-tel-aide">Hors de France : indiquez l’indicatif (par exemple +41, +262).</p></div>' +
         '<p class="ifi-erreur" data-rdv-erreur hidden>Merci de remplir les champs pour continuer.</p>' +
         '<button class="ifi-btn ifi-btn--principal ifi-rdv__suivant" type="submit">Continuer <span aria-hidden="true">→</span></button></form>');
     }
