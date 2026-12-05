@@ -2558,3 +2558,15 @@
 .ifi-vitrine { margin-top: var(--ifi-e-3); }
 .ifi-prose .ifi-vitrine + p { margin: var(--ifi-e-4) auto 0; text-align: center; max-width: none; }
 .ifi-vitrine .ifi-cat-carte.est-revele:hover { transform: translateY(-6px); transition-delay: 0ms; }
+
+/* Équipe : sur mobile, la photo du dirigeant passe entre la pastille et le nom (Nicolas, 05/12/2026) */
+@media (max-width: 63.99rem) {
+  .ifi-vedette { gap: 0; }
+  .ifi-vedette__texte { display: contents; }
+  .ifi-vedette__pastille { order: 0; justify-self: start; }
+  .ifi-vedette__photo { order: 1; width: min(100%, 18rem); margin: 0.5rem auto 1.5rem; }
+  .ifi-vedette__texte > :not(.ifi-vedette__pastille) { order: 2; }
+}
+
+/* Menu mobile : LinkedIn et Instagram côte à côte (la grille des listes du panneau les empilait, Instagram passait sous la barre du bas ; Nicolas, 05/12/2026) */
+.ifi-menu-mobile__panneau .ifi-entete__reseaux--mobile { display: flex; flex-direction: row; gap: 0.5rem; padding-bottom: 5rem; }
