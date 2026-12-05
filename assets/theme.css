@@ -682,15 +682,31 @@
 @media (min-width: 48rem) {
   .ifi-hero__profils ul { grid-template-columns: repeat(4, 1fr); }
 }
+/* Panel ergonomie du 05/12/2026 (P0 n° 2) : sur mobile et tablette, ordre texte → 4 portes → formulaire → photos ;
+   un seul bouton (vers le formulaire) ; la carte du formulaire tient sur un écran (repères « 20 min / Qualiopi » masqués). */
+@media (max-width: 67.99rem) {
+  .ifi-hero:has(.ifi-hero__portes) { display: flex; flex-direction: column; }
+  .ifi-hero:has(.ifi-hero__portes) > .ifi-hero__grille { display: contents; }
+  .ifi-hero:has(.ifi-hero__portes) .ifi-hero__texte { order: 1; padding-inline: var(--ifi-gouttiere); }
+  .ifi-hero__portes { order: 2; }
+  .ifi-hero__portes .ifi-hero__profils { margin-top: var(--ifi-e-3); }
+  .ifi-hero:has(.ifi-hero__portes) .ifi-hero__carte { order: 3; margin: var(--ifi-e-4) var(--ifi-gouttiere) 0; }
+  .ifi-hero:has(.ifi-hero__portes) .ifi-bande { order: 4; }
+  .ifi-hero:has(.ifi-hero__portes) .ifi-hero__faits, .ifi-hero:has(.ifi-hero__portes) .ifi-hero__note { display: none; }
+  .ifi-hero:has(.ifi-hero__portes) .ifi-hero__carte h2 { margin-bottom: var(--ifi-e-2); }
+}
 @media (min-width: 68rem) {
   .ifi-hero { padding-bottom: var(--ifi-e-4); }
   .ifi-hero__grille { grid-template-columns: minmax(0, 1fr) 25rem; gap: var(--ifi-e-3); }
-  .ifi-hero__texte { padding: var(--ifi-e-4) 3.5rem 0 5.5rem; }
+  .ifi-hero__texte { padding: var(--ifi-e-4) 3.5rem 0 0; } /* plus de vignettes d’outils à gauche (05/12/2026) */
   .ifi-hero__tuiles { display: block; position: absolute; inset: 0; }
   .ifi-hero__tuile--5, .ifi-hero__tuile--7 { right: 0; }
   .ifi-hero__tuile--6, .ifi-hero__tuile--8 { right: 1.25rem; }
-  .ifi-hero__carte { margin-bottom: -11rem; } /* la carte chevauche la bande, comme sur la référence */
-  .ifi-bande { margin-top: var(--ifi-e-3); }
+  /* Plus de chevauchement de la bande de photos par la carte (panel du 05/12/2026) ; le bouton vers le formulaire est inutile sur PC */
+  .ifi-hero__actions { display: none; }
+  .ifi-hero:has(.ifi-hero__portes) .ifi-hero__grille { align-items: center; }
+  .ifi-hero:has(.ifi-hero__portes) .ifi-hero__texte { padding-top: 0; }
+  .ifi-bande { margin-top: var(--ifi-e-4); }
 }
 @media (prefers-reduced-motion: reduce) {
   .ifi-hero__tuile { animation: none; }
@@ -1167,6 +1183,13 @@
 .ifi-bandeau-volet__voile { position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(110deg, rgba(27,27,27,.9) 0%, rgba(27,27,27,.72) 45%, rgba(2,37,112,.78) 100%); }
 .ifi-bandeau-volet__contenu { position: relative; }
+/* Panel ergonomie du 05/12/2026 (P0 n° 3) : « .ifi-site img { height: auto } » l'emportait (spécificité) et coupait la photo
+   à ~210 px sur mobile. La photo couvre désormais tout le bandeau, avec un dégradé vers le noir sous le titre. */
+.ifi-site .ifi-bandeau-volet__photo, .ifi-site .ifi-bandeau-formation__photo { height: 100%; max-width: none; }
+@media (max-width: 47.99rem) {
+  .ifi-bandeau-volet__voile { background: linear-gradient(180deg, rgba(27,27,27,.55) 0%, rgba(27,27,27,.82) 45%, rgba(27,27,27,.95) 100%); }
+  .ifi-bandeau-formation__voile { background: linear-gradient(180deg, rgba(27,27,27,.5) 0%, rgba(27,27,27,.82) 45%, rgba(27,27,27,.95) 100%); }
+}
 .ifi-bandeau-volet .ifi-ariane { justify-content: center; color: rgba(249,249,241,.75); }
 .ifi-bandeau-volet .ifi-ariane ol { justify-content: center; }
 .ifi-site .ifi-bandeau-volet__surtitre { display: inline-block; margin: var(--ifi-e-2) 0 var(--ifi-e-2); padding: .3rem .9rem; border: 1px solid rgba(204,250,79,.55);
@@ -2589,3 +2612,29 @@
   .ifi-appel__grille { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); }
   .ifi-appel--formulaire .ifi-hero__carte { justify-self: end; }
 }
+
+/* ---------- Pied de page compact (panel ergonomie du 05/12/2026, P0 n° 4) ----------
+   Newsletter en version courte (titre moyen) ; liens plus foncés ; sur mobile, colonnes de liens en 2 colonnes
+   et logos en grille de 2, à hauteur égale. */
+.ifi-site .ifi-pied-nl h2 { font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.6rem); line-height: 1.2; max-width: 28ch; }
+.ifi-site .ifi-pied-nl__texte { font-size: 0.9375rem; color: var(--ifi-texte-2); }
+.ifi-site .ifi-pied-nl__texte a { color: var(--ifi-texte); text-decoration: underline; }
+.ifi-site .ifi-pied > .ifi-conteneur a { color: #3F3F3A; } /* 10:1 sur le crème, au lieu du gris secondaire */
+.ifi-site .ifi-pied > .ifi-conteneur a:hover { color: var(--ifi-accent); }
+.ifi-pied__haut { gap: var(--ifi-e-4); padding-bottom: var(--ifi-e-4); margin-bottom: var(--ifi-e-4); }
+@media (max-width: 63.99rem) {
+  .ifi-pied__colonnes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ifi-e-3) var(--ifi-e-2); }
+  .ifi-pied__colonnes ul { gap: 0.2rem; }
+  .ifi-pied__colonnes li a { display: inline-block; padding-block: 0.3rem; } /* cible tactile suffisante */
+  .ifi-pied__logos ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--ifi-e-2); }
+  .ifi-pied__logos li { align-content: start; }
+  .ifi-site .ifi-pied__logos img { height: 3.25rem; width: auto; max-width: 100%; object-fit: contain; object-position: left center; }
+  .ifi-pied__bas { margin-top: var(--ifi-e-4); }
+}
+
+/* ---------- Moins de lime (panel ergonomie du 05/12/2026, P0 n° 5) ----------
+   Lime réservé au bouton principal et à un mot du titre : coches des pastilles en crème discret ;
+   numéros posés sur les photos dans une pastille sombre, lisibles quel que soit le fond. */
+.ifi-nl-hero__coche { background: rgba(249, 249, 241, 0.16); color: var(--ifi-creme); }
+.ifi-fin-tuile__num { display: inline-grid; place-items: center; min-width: 2.6rem; height: 2.6rem; padding: 0 0.5rem; border-radius: 999px;
+  background: rgba(27, 27, 27, 0.78); color: var(--ifi-creme); font-size: 1.05rem; font-weight: 800; backdrop-filter: blur(4px); }

@@ -39,13 +39,17 @@
     aReveler.forEach(function (el) { obsR.observe(el); });
   }
 
-  /* Accueil : la barre mobile n'apparaît qu'une fois le sélecteur de profil (sous le bouton principal) sorti de l'écran.
+  /* Toutes les pages (panel ergonomie du 05/12/2026, P0 n° 1) : la barre mobile n'apparaît qu'une fois
+     le haut de page (formulaire de l'accueil ou boutons du bandeau) sorti de l'écran, pour ne pas doubler le bouton principal.
      Sans JavaScript, elle reste affichée. */
   var barre = document.querySelector(".ifi-barre-mobile");
-  var bandeau = document.querySelector(".ifi-hero__carte") || document.querySelector(".ifi-bandeau--accueil .ifi-profils") || document.querySelector(".ifi-bandeau--accueil");
+  var haut = document.querySelector("#contenu section"); /* premier bloc de la page (le formulaire du bas porte aussi .ifi-hero__carte) */
+  var bandeau = haut && (haut.querySelector(".ifi-hero__carte") || haut.querySelector(".ifi-actions") || haut);
   if (barre && bandeau && "IntersectionObserver" in window) {
+    barre.classList.add("est-masquee");
     new IntersectionObserver(function (entrees) {
-      barre.classList.toggle("est-masquee", entrees[0].isIntersecting);
+      var en = entrees[0];
+      barre.classList.toggle("est-masquee", en.isIntersecting || en.boundingClientRect.top > 0);
     }).observe(bandeau);
   }
 
