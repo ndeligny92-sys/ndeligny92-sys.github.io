@@ -2691,3 +2691,29 @@
 .ifi-page:not([data-type="accueil"]) .ifi-section--blanc + section.ifi-section--blanc:not(.ifi-hero):not(.ifi-bandeau):not(#ifi-aucun),
 .ifi-page:not([data-type="accueil"]) .ifi-section--creme + section.ifi-section--creme:not(.ifi-hero):not(.ifi-bandeau):not(#ifi-aucun) { padding-top: var(--ifi-rythme-suite); }
 .ifi-theme-neven section:is(#rythme, #outils, #apres):not(#ifi-aucun) { padding-bottom: calc(var(--ifi-rythme-section) + 40px); }
+
+/* Prochaine entrée des pages IFI School (audit PO / stratège, 07/12/2026, P1 n° 10) : lime sur fond sombre uniquement */
+.ifi-site .ifi-bandeau-volet__entree { margin: var(--ifi-e-4) auto 0; max-width: max-content; padding: .45rem 1.1rem; border: 1px solid var(--ifi-lime); border-radius: 999px; color: var(--ifi-creme); font-size: .9375rem; text-align: center; }
+.ifi-site .ifi-bandeau-volet__entree strong { color: var(--ifi-lime); font-weight: 700; }
+
+/* ---------- Ressources gratuites et Pourquoi IFI (07/12/2026) ----------
+   Formulaire en carte blanche dans une section sombre (bloc formulaire_carte) : titre de carte au gabarit des cartes de l'accueil ;
+   champs arrondis comme le formulaire d'échange. Cartes photo à 3 colonnes : photo en 3/2. */
+.ifi-carte-form__titre { text-align: center; font-size: clamp(1.4rem, 1.1rem + 1vw, 1.85rem); line-height: 1.15; margin: 0.6rem 0 var(--ifi-e-3); }
+.ifi-hero__carte .ifi-formulaire { max-width: none; }
+.ifi-hero__carte .ifi-formulaire input, .ifi-hero__carte .ifi-formulaire select { border-radius: 12px; min-height: 3.2rem; }
+.ifi-hero__carte .ifi-formulaire .ifi-btn { width: 100%; min-height: 3.4rem; justify-content: center; }
+.ifi-secteurs-grille:not(.ifi-secteurs-grille--4) .ifi-secteur-carte__photo { aspect-ratio: 3 / 2; }
+/* Même bloc sur fond clair (crème) : texte foncé, coches olive (jamais de lime sur fond clair) */
+.ifi-section--creme .ifi-appel--formulaire .ifi-chapo, .ifi-section--clair .ifi-appel--formulaire .ifi-chapo { color: var(--ifi-texte-2); }
+.ifi-section--creme .ifi-appel__coche, .ifi-section--clair .ifi-appel__coche { background: var(--ifi-olive); color: var(--ifi-creme); }
+.ifi-section--creme .ifi-appel__direct, .ifi-section--clair .ifi-appel__direct { color: var(--ifi-texte-2); }
+.ifi-section--creme .ifi-appel__direct a, .ifi-section--clair .ifi-appel__direct a { color: var(--ifi-olive); }
+.ifi-section--creme .ifi-appel--formulaire .ifi-hero__carte, .ifi-section--clair .ifi-appel--formulaire .ifi-hero__carte { box-shadow: 0 30px 60px -30px rgba(27, 27, 27, 0.35); border: 1px solid rgba(27, 27, 27, 0.08); }
+/* Garde-fous sur fond sombre (Pourquoi IFI, « Ce que nous ne faisons pas ») : surface translucide, pastille lime */
+.ifi-section--sombre .ifi-garde-fou { background: rgba(249, 249, 241, 0.05); border-color: rgba(249, 249, 241, 0.14); color: var(--ifi-creme); }
+.ifi-section--sombre .ifi-garde-fou:hover { border-color: var(--ifi-lime); box-shadow: none; }
+.ifi-section--sombre .ifi-garde-fou__icone { background: var(--ifi-lime); color: var(--ifi-noir); }
+.ifi-section--sombre .ifi-garde-fou p { color: rgba(249, 249, 241, 0.82); }
+.ifi-section--sombre .ifi-garde-fou a { color: var(--ifi-creme); }
+.ifi-section .ifi-appel--formulaire .ifi-appel__direct { margin-top: 1.5rem; }
