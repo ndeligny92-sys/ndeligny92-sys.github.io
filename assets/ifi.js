@@ -154,6 +154,33 @@
 
     function echap(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
     function accent(t) { return echap(t).replace(/\*(.+?)\*/g, '<span class="ifi-accent-texte">$1</span>'); }
+    /* Erreurs accessibles (audit accessibilité du 07/12/2026, WCAG 3.3.1, 3.3.3, 4.1.3) : un message par champ, relié au champ
+       par aria-describedby, annoncé par une zone role="alert" ; le focus va sur le premier champ à corriger. */
+    var MESSAGES = { prenom: "Indiquez votre prénom.", email: "Indiquez votre adresse e-mail.", nom: "Indiquez votre nom.",
+      entreprise: "Indiquez le nom de votre entreprise.", tel: "Indiquez votre numéro de téléphone." };
+    function erreurChamp(i) {
+      var v = i.value.trim(), n = i.name;
+      if (!v) return MESSAGES[n] || "Ce champ est à remplir.";
+      if (i.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return "Vérifiez votre adresse e-mail, par exemple prenom@entreprise.fr.";
+      if (i.type === "tel" && v.replace(/\D/g, "").length < 9) return "Vérifiez votre numéro : au moins 9 chiffres, avec l’indicatif hors de France.";
+      return "";
+    }
+    function verifier(f) {
+      var premier = null, nb = 0;
+      f.querySelectorAll("input[required]").forEach(function (i) {
+        var msg = erreurChamp(i), id = i.id + "-erreur", p = document.getElementById(id);
+        var desc = (i.getAttribute("aria-describedby") || "").split(" ").filter(function (x) { return x && x !== id; });
+        if (msg) {
+          if (!p) { p = document.createElement("p"); p.className = "ifi-erreur"; p.id = id; i.closest(".ifi-champ").appendChild(p); }
+          p.textContent = msg; desc.push(id); i.setAttribute("aria-invalid", "true"); nb++; if (!premier) premier = i;
+        } else { if (p) p.remove(); i.setAttribute("aria-invalid", "false"); }
+        if (desc.length) i.setAttribute("aria-describedby", desc.join(" ")); else i.removeAttribute("aria-describedby");
+      });
+      var res = f.querySelector("[data-rdv-erreur]");
+      if (res) { res.setAttribute("role", "alert"); res.textContent = nb ? (nb > 1 ? nb + " champs sont à corriger." : "Un champ est à corriger.") : ""; res.hidden = !nb; }
+      if (premier) premier.focus();
+      return !premier;
+    }
     function montrer(nom) {
       Object.keys(etapes).forEach(function (k) { etapes[k].hidden = k !== nom; });
       var titre = etapes[nom].querySelector("h2, h3");
@@ -214,7 +241,7 @@
         '<div class="ifi-champ"><label for="rdv-nom">Nom</label><input id="rdv-nom" name="nom" autocomplete="family-name" required value="' + echap(etat.nom) + '" placeholder="Votre nom"></div>' +
         (p.entreprise ? '<div class="ifi-champ"><label for="rdv-entreprise">Entreprise</label><input id="rdv-entreprise" name="entreprise" autocomplete="organization" required value="' + echap(etat.entreprise) + '" placeholder="Nom de votre entreprise"></div>' : "") +
         '<div class="ifi-champ"><label for="rdv-tel">Téléphone</label><div class="ifi-rdv__tel"><input id="rdv-tel" name="tel" type="tel" autocomplete="tel" required aria-describedby="rdv-tel-aide" value="' + echap(etat.tel) + '" placeholder="06 12 34 56 78"></div><p class="ifi-aide" id="rdv-tel-aide">Hors de France : indiquez l’indicatif (par exemple +41, +262).</p></div>' +
-        '<p class="ifi-erreur" data-rdv-erreur hidden>Merci de remplir les champs pour continuer.</p>' +
+        '<p class="ifi-erreur ifi-erreur--resume" data-rdv-erreur hidden></p>' +
         '<button class="ifi-btn ifi-btn--principal ifi-rdv__suivant" type="submit">Continuer <span aria-hidden="true">→</span></button></form>');
     }
     function etapeQuestion() {
@@ -281,9 +308,11 @@
     } catch (err) { /* référent illisible : champ laissé vide */ }
     etat.provenance = {};
     f1.querySelectorAll('input[type="hidden"]').forEach(function (c) { etat.provenance[c.name] = c.value; });
+    f1.noValidate = true;
+    if (!f1.querySelector("[data-rdv-erreur]")) { var r1 = document.createElement("p"); r1.className = "ifi-erreur ifi-erreur--resume"; r1.setAttribute("data-rdv-erreur", ""); r1.hidden = true; f1.querySelector("button[type=submit], .ifi-btn").before(r1); }
     f1.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      if (!f1.checkValidity()) { f1.reportValidity(); return; }
+      if (!verifier(f1)) return;
       etat.prenom = f1.querySelector('[name="prenom"]').value.trim();
       etat.email = f1.querySelector('[name="email"]').value.trim();
       rdv.querySelector("[data-rdv-qui]").textContent = etat.prenom + " · " + etat.email;
@@ -314,15 +343,14 @@
       ev.preventDefault();
       var f = ev.target, err = f.querySelector("[data-rdv-erreur]");
       if (f.getAttribute("data-rdv-form") === "infos") {
-        var ok = Array.prototype.every.call(f.querySelectorAll("input[required]"), function (i) { var v = i.value.trim(); i.setAttribute("aria-invalid", v ? "false" : "true"); return v; });
-        if (!ok) { err.hidden = false; return; }
+        if (!verifier(f)) return;
         etat.nom = f.nom.value.trim(); etat.tel = f.tel.value.trim(); if (f.entreprise) etat.entreprise = f.entreprise.value.trim();
         etat.q = 0; etapeQuestion(); return;
       }
       var q = cfg.parcours[etat.parcours].questions[etat.q];
       if (q.multiple) {
         var coches = Array.prototype.map.call(f.querySelectorAll("input:checked"), function (i) { return i.value; });
-        if (!coches.length) { err.hidden = false; return; }
+        if (!coches.length) { err.setAttribute("role", "alert"); err.hidden = false; f.querySelector("input[type=checkbox]").focus(); return; }
         etat.reponses[q.id] = coches;
       } else if (q.zone) { etat.reponses[q.id] = f.querySelector("textarea").value.trim(); }
       suite();
