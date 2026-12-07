@@ -1215,6 +1215,10 @@
 /* Logo isolé dans une page (Région Sud / UE, 03/12) */
 .ifi-logo-page { margin: 0 0 var(--ifi-e-4); }
 .ifi-logo-page img { display: block; max-width: 100%; height: auto; }
+/* Cofinancement Région Sud et Union européenne sur les fiches concernées (07/12/2026) */
+.ifi-fiche__cofinancement { margin-top: var(--ifi-e-4); padding-top: var(--ifi-e-4); border-top: 1px solid var(--ifi-creme-trait); }
+.ifi-fiche__cofinancement img { display: block; max-width: min(100%, 23.75rem); height: auto; margin: var(--ifi-e-3) 0; }
+.ifi-fiche__cofinancement p { font-size: var(--ifi-t-legende); color: var(--ifi-texte-2); max-width: 40rem; }
 
 /* ---------- Bandeau photo des pages IFI School (03/12, sur le modèle Neven) ---------- */
 .ifi-bandeau-volet { position: relative; isolation: isolate; overflow: hidden; text-align: center;
